@@ -93,10 +93,11 @@ exports.getTransactionHistory = async (req, res) => {
 };
 
 // @route   GET /api/payments/analytics
+// @route   GET /api/payments/analytics
 exports.getWalletAnalytics = async (req, res) => {
   try {
     const userId = req.user.userId;
-    const cacheKey = `analytics_${userId}`; // 🚀 Create a unique key for this user
+    const cacheKey = `analytics_${userId}`; 
 
     // 1. CHECK THE CACHE FIRST
     const cachedData = cache.get(cacheKey);
@@ -113,7 +114,8 @@ exports.getWalletAnalytics = async (req, res) => {
       {
         $match: {
           $or: [
-            { sender: objectIdUser },
+            // 🚀 FIX: Now it ONLY counts completed transactions for the sender too!
+            { sender: objectIdUser, status: 'completed' }, 
             { receiver: objectIdUser, status: 'completed' }
           ]
         }

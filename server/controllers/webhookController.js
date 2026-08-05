@@ -2,7 +2,7 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const Transaction = require('../models/Transaction');
 const User = require('../models/User');
 const cache = require('../config/cache'); 
-const mongoose = require('mongoose'); // 🚀 NEW: Required for ACID transactions
+const mongoose = require('mongoose');
 
 exports.handleStripeWebhook = async (req, res) => {
   const sig = req.headers['stripe-signature'];
@@ -95,7 +95,32 @@ exports.handleStripeWebhook = async (req, res) => {
       }
 
     } catch (error) {
-      console.error("❌ Database error during webhook:", error);
+      console.error("❌ Database error during success webhook:", error);
+      return res.status(500).send('Internal Server Error');
+    }
+  } 
+  
+  // 3. Handle the Payment Failed Event (NEW ADDITION)
+  else if (event.type === 'payment_intent.payment_failed') {
+    const paymentIntent = event.data.object;
+    
+    try {
+      const transaction = await Transaction.findOneAndUpdate(
+        { stripePaymentIntentId: paymentIntent.id },
+        { status: 'failed' },
+        { new: true } // Returns the updated document
+      );
+
+      if (transaction) {
+        console.log(`❌ [PAYMENT FAILED] Transaction updated to failed status.`);
+        
+        // 🧹 CACHE INVALIDATION FOR FAILED PAYMENTS
+        if (transaction.sender) cache.del(`analytics_${transaction.sender.toString()}`);
+        if (transaction.receiver) cache.del(`analytics_${transaction.receiver.toString()}`);
+        console.log('🧹 Cleared cache to remove pending ghost money from analytics!');
+      }
+    } catch (error) {
+      console.error("❌ Database error during failed webhook:", error);
       return res.status(500).send('Internal Server Error');
     }
   }
