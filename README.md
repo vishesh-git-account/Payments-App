@@ -92,28 +92,28 @@ To test payments locally, you must forward Stripe events to your local server.
 stripe listen --forward-to localhost:5000/api/webhooks/stripe
 ```
 
-## Application Screenshots
+## Application Screenshots<br><br>
 
 
-**User Dashboard & Analytics**
+**User Dashboard & Analytics**<br>
 *Real-time wallet balances, recent transaction history, and Recharts data visualization.*
-
+<br>
 <img width="1759" height="1401" alt="Screenshot 2026-08-06 002436" src="https://github.com/user-attachments/assets/93ca4bcc-7c25-4269-b23b-d9a7c8f7a1b9" />
 
+<br><br>
 
-
-**Dynamic Recipient Search**
+**Dynamic Recipient Search**<br>
 *Debounced database querying for lightning-fast user lookup.*
-
+<br>
 <img width="1273" height="923" alt="Screenshot 2026-08-05 185442" src="https://github.com/user-attachments/assets/f23e80eb-7cae-488d-b2b1-5286cd351bbb" />
+<br><br>
 
 
-
-**Secure Checkout Flow**
+**Secure Checkout Flow**<br>
 *PCI-compliant Stripe Elements integration for secure peer-to-peer transfers.*
-
+<br>
 <img width="1261" height="1135" alt="Screenshot 2026-08-05 185549" src="https://github.com/user-attachments/assets/ce6fab81-94d3-4ebf-8a34-701128272818" />
-
+<br><br>
 
 ---
 *Designed and built by Vishesh .*
