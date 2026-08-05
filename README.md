@@ -94,19 +94,26 @@ stripe listen --forward-to localhost:5000/api/webhooks/stripe
 
 ## Application Screenshots
 
-*(Replace the placeholder links below with the actual paths to your image files once uploaded to your repository)*
 
 **User Dashboard & Analytics**
-<img width="1759" height="1401" alt="Screenshot 2026-08-06 002436" src="https://github.com/user-attachments/assets/93ca4bcc-7c25-4269-b23b-d9a7c8f7a1b9" />
 *Real-time wallet balances, recent transaction history, and Recharts data visualization.*
 
+<img width="1759" height="1401" alt="Screenshot 2026-08-06 002436" src="https://github.com/user-attachments/assets/93ca4bcc-7c25-4269-b23b-d9a7c8f7a1b9" />
+
+
+
 **Dynamic Recipient Search**
-<img width="1273" height="923" alt="Screenshot 2026-08-05 185442" src="https://github.com/user-attachments/assets/f23e80eb-7cae-488d-b2b1-5286cd351bbb" />
 *Debounced database querying for lightning-fast user lookup.*
 
+<img width="1273" height="923" alt="Screenshot 2026-08-05 185442" src="https://github.com/user-attachments/assets/f23e80eb-7cae-488d-b2b1-5286cd351bbb" />
+
+
+
 **Secure Checkout Flow**
-<img width="1261" height="1135" alt="Screenshot 2026-08-05 185549" src="https://github.com/user-attachments/assets/ce6fab81-94d3-4ebf-8a34-701128272818" />
 *PCI-compliant Stripe Elements integration for secure peer-to-peer transfers.*
+
+<img width="1261" height="1135" alt="Screenshot 2026-08-05 185549" src="https://github.com/user-attachments/assets/ce6fab81-94d3-4ebf-8a34-701128272818" />
+
 
 ---
 *Designed and built by Vishesh .*
